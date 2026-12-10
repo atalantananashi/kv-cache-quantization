@@ -20,7 +20,7 @@
 - [experiments/run.py](experiments/run.py) — исходное сравнение и новые прогоны с блочным INT4 и хвостом FP32.
 - [experiments/plot.py](experiments/plot.py) — пять PNG из CSV.
 - [reports/REPORT.md](reports/REPORT.md) — постановка, таблицы, анализ и ограничения.
-- [reports](reports) — 720 исходных и 384 новых прогона, сводные CSV, графики и [слайды первого этапа](reports/defense.pdf).
+- [reports](reports) — графики и [слайды первого этапа](reports/defense.pdf).
 
 ## Воспроизведение
 
@@ -31,5 +31,7 @@ python -m pip install -r requirements.txt
 python experiments/run.py
 python experiments/plot.py
 ```
+
+CSV создаются только локально при запуске эксперимента. Файлы trials содержат результаты по отдельным сидам, summary — сводки для построения PNG.
 
 Методика опирается на лекции о KV-кэше и квантизации. [Статья KIVI](https://proceedings.mlr.press/v235/liu24bz.html) мотивирует раздельный выбор осей K и V. Наш стенд использует симметричные INT4 и INT8, одну голову внимания и синтетические данные.
